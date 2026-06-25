@@ -1,0 +1,45 @@
+{% extends 'clientes/base.html' %}
+
+{% block title %}
+    Módulo Clientes
+{% endblock %}
+
+{% block content %}
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <h1 class="titulo-modulo">
+            Módulo Clientes
+        </h1>
+
+        <hr>
+
+        <p class="lead">
+            Gestión de clientes del sistema comercial.
+        </p>
+
+        <div class="mt-4">
+
+            <a
+                href="{% url 'clientes:listar_clientes' %}"
+                class="btn btn-primary"
+            >
+                Ver Clientes
+            </a>
+
+            <a
+                href="{% url 'clientes:crear_cliente' %}"
+                class="btn btn-success"
+            >
+                Nuevo Cliente
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

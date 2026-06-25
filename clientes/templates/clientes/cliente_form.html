@@ -1,0 +1,155 @@
+{% extends 'clientes/base.html' %}
+
+{% block title %}
+    {{ titulo }}
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-7">
+
+        <div class="card shadow">
+
+            <div class="card-body p-4">
+
+                <h1 class="titulo-modulo mb-4">
+                    {{ titulo }}
+                </h1>
+
+                <form method="post">
+
+                    {% csrf_token %}
+
+                    <div class="row mb-2 align-items-center">
+
+                        <label class="col-sm-3 col-form-label">
+                            DNI
+                        </label>
+
+                        <div class="col-sm-9">
+                            {{ formulario.dni }}
+                        </div>
+
+                    </div>
+
+                    <div class="row mb-2 align-items-center">
+
+                        <label class="col-sm-3 col-form-label">
+                            Nombre
+                        </label>
+
+                        <div class="col-sm-9">
+                            {{ formulario.nombre }}
+                        </div>
+
+                    </div>
+
+                    <div class="row mb-2 align-items-center">
+
+                        <label class="col-sm-3 col-form-label">
+                            Apellido
+                        </label>
+
+                        <div class="col-sm-9">
+                            {{ formulario.apellido }}
+                        </div>
+
+                    </div>
+
+                    <div class="row mb-2 align-items-center">
+
+                        <label class="col-sm-3 col-form-label">
+                            Teléfono
+                        </label>
+
+                        <div class="col-sm-9">
+                            {{ formulario.telefono }}
+                        </div>
+
+                    </div>
+
+                    <div class="row mb-2 align-items-center">
+
+                        <label class="col-sm-3 col-form-label">
+                            Email
+                        </label>
+
+                        <div class="col-sm-9">
+                            {{ formulario.email }}
+                        </div>
+
+                    </div>
+
+                    <div class="row mb-2 align-items-center">
+
+                        <label class="col-sm-3 col-form-label">
+                            Dirección
+                        </label>
+
+                        <div class="col-sm-9">
+                            {{ formulario.direccion }}
+                        </div>
+
+                    </div>
+
+                    <div class="row mb-2 align-items-center">
+
+                        <label class="col-sm-3 col-form-label">
+                            Tipo
+                        </label>
+
+                        <div class="col-sm-9">
+                            {{ formulario.tipo_cliente }}
+                        </div>
+
+                    </div>
+
+                    <div class="row mb-3 align-items-center">
+
+                        <label class="col-sm-3 col-form-label">
+                            Cuenta corriente
+                        </label>
+
+                        <div class="col-sm-9">
+                            {{ formulario.habilitado_cc }}
+
+                            <span class="ms-2">
+                                Habilitado
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-end gap-2">
+
+                        <a
+                            href="{% url 'clientes:listar_clientes' %}"
+                            class="btn btn-secondary"
+                        >
+                            Cancelar
+                        </a>
+
+                        <button
+                            type="submit"
+                            class="btn btn-success"
+                        >
+                            Guardar
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

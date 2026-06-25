@@ -1,0 +1,152 @@
+{% extends 'clientes/base.html' %}
+
+{% block title %}
+    Ficha del Cliente
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-7">
+
+        <div class="card shadow">
+
+            <div class="card-body p-4">
+
+                <div class="mb-4">
+
+                    <h1 class="titulo-modulo mb-1">
+                        Ficha del Cliente
+                    </h1>
+
+                    <h3 class="mb-2">
+                        {{ cliente.nombre }} {{ cliente.apellido }}
+                    </h3>
+
+                    <p class="text-muted mb-2">
+                        DNI: {{ cliente.dni }}
+                    </p>
+
+                    <span class="badge bg-primary">
+                        {{ cliente.get_tipo_cliente_display }}
+                    </span>
+
+                    {% if cliente.habilitado_cc %}
+                        <span class="badge bg-success">
+                            Cuenta corriente habilitada
+                        </span>
+                    {% else %}
+                        <span class="badge bg-secondary">
+                            Sin cuenta corriente
+                        </span>
+                    {% endif %}
+
+                </div>
+
+                <hr>
+
+                <h5 class="text-primary mb-3">
+                    Datos de contacto
+                </h5>
+
+                <div class="row mb-2">
+
+                    <div class="col-sm-4 fw-bold">
+                        Teléfono
+                    </div>
+
+                    <div class="col-sm-8">
+                        {{ cliente.telefono }}
+                    </div>
+
+                </div>
+
+                <div class="row mb-2">
+
+                    <div class="col-sm-4 fw-bold">
+                        Email
+                    </div>
+
+                    <div class="col-sm-8">
+                        {{ cliente.email }}
+                    </div>
+
+                </div>
+
+                <div class="row mb-3">
+
+                    <div class="col-sm-4 fw-bold">
+                        Dirección
+                    </div>
+
+                    <div class="col-sm-8">
+                        {{ cliente.direccion }}
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <h5 class="text-primary mb-3">
+                    Información del registro
+                </h5>
+
+                <div class="row mb-2 text-muted small">
+
+                    <div class="col-sm-4">
+                        Fecha creación
+                    </div>
+
+                    <div class="col-sm-8">
+                        {{ cliente.fecha_creacion|date:"d/m/Y H:i" }}
+                    </div>
+
+                </div>
+
+                <div class="row mb-4 text-muted small">
+
+                    <div class="col-sm-4">
+                        Última actualización
+                    </div>
+
+                    <div class="col-sm-8">
+                        {{ cliente.fecha_actualizacion|date:"d/m/Y H:i" }}
+                    </div>
+
+                </div>
+
+                <div class="d-flex gap-2">
+
+                    <a
+                        href="{% url 'clientes:listar_clientes' %}"
+                        class="btn btn-secondary"
+                    >
+                        Volver al listado
+                    </a>
+
+                    <a
+                        href="{% url 'clientes:editar_cliente' cliente.id %}"
+                        class="btn btn-warning"
+                    >
+                        Editar
+                    </a>
+
+                    <a
+                        href="{% url 'clientes:eliminar_cliente' cliente.id %}"
+                        class="btn btn-danger"
+                    >
+                        Eliminar
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
